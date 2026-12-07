@@ -1,0 +1,5 @@
+- **A 09:00 07/12:** Kiểm tra trường hợp chuẩn ban ngày có cả việc hạn hôm nay (`T2`), việc hạn ngày mai (`T4, T6`) và loại được việc đã xong (`T5`) cũng như việc quá hạn (`T1`).
+- **B 02:00 07/12:** Kiểm tra thời điểm sáng sớm trước 07:00 giờ Việt Nam để phát hiện bản sai lấy ngày theo giờ UTC (khi đó UTC vẫn là ngày 06/12 nên sẽ lấy nhầm `T1` và bỏ sót `T4, T6`).
+- **C 10:00 31/12:** Kiểm tra mốc cuối tháng cuối năm để bắt lỗi bản sai tự cộng 1 trực tiếp vào số ngày (tạo ra chuỗi ngày không hợp lệ `'2026-12-32'` thay vì chuyển sang ngày mai `'2027-01-01'` của `T7`).
+- **D 10:00 08/12:** Kiểm tra ngày chỉ có việc hạn vào đúng ngày hôm nay (`T4, T6`) và không có việc hạn ngày mai để làm lộ bản sai chỉ lọc theo ngày mai.
+- **E 10:00 15/12:** Kiểm tra thời điểm không có việc nào đến hạn trong hai ngày và xác nhận việc không có hạn (`T8` có `due: null`) không bị lọt vào danh sách sắp đến hạn.
