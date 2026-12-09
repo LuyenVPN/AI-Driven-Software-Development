@@ -1,0 +1,8 @@
+1. Lệnh `npm test` (mong đợi `pass 4`) kiểm ý toàn bộ 4 test hiện có vẫn vượt qua sau khi sửa mã, thuộc nguồn bằng chứng **test**.
+2. Lệnh `git status --short` (loại trừ `test/`) kiểm ràng buộc không sửa và không thêm tệp test, thuộc nguồn bằng chứng **diff**.
+3. Lệnh `git diff --name-only` (mong đợi `src/report.js`) kiểm ràng buộc chỉ sửa tệp `src/report.js`, thuộc nguồn bằng chứng **diff**.
+4. Lệnh `git diff` (loại trừ `Báo cáo tuần của`) kiểm ràng buộc không can thiệp trực tiếp vào nội dung báo cáo riêng, thuộc nguồn bằng chứng **diff**.
+5. Lệnh `node src/app.js 2026-12-11 Nam` (mong đợi `- Gửi báo cáo tuần · Nam · 09/12`) kiểm ràng buộc giữ nguyên định dạng và nội dung báo cáo riêng, thuộc nguồn bằng chứng **chạy ứng dụng**.
+6. Lệnh `node src/app.js 2026-12-11` (mong đợi `- Chưa giao: 1`) kiểm ràng buộc giữ nguyên các dòng cũ trong báo cáo chung, thuộc nguồn bằng chứng **chạy ứng dụng**.
+7. Lệnh `node src/app.js 2026-12-11` (mong đợi `Việc chưa giao:\n- Cập nhật thư viện · 10/12`) kiểm mục tiêu có tiêu đề `Việc chưa giao:` và định dạng dòng `- tên việc · ngày hạn` cho việc chưa xong, chưa có người giao, thuộc nguồn bằng chứng **chạy ứng dụng**.
+8. Lệnh `node src/app.js 2026-12-11` (loại trừ `Tổng số việc: 7\nViệc chưa giao:`) kiểm mục tiêu đặt phần `Việc chưa giao` ở cuối báo cáo chung để không làm lệch các dòng đầu phục vụ bảng tính, thuộc nguồn bằng chứng **chạy ứng dụng**.
