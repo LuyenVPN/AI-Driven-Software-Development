@@ -31,3 +31,11 @@ Mỗi điều đáng chú ý một dòng. Cột "Quyết định" chỉ ghi mộ
 - Bộ kiểm tra sau khi em xử lý: 9/9
 - Agent có sửa tệp nào ngoài `todo.js` không: Không (`git status --short` chỉ có `M todo.js`)
 - Em đã sửa khung yêu cầu sau khi commit không (đáng ra không): Không
+
+## 4. Kết quả `git log --oneline`
+
+```text
+351c279 Thêm lệnh rename
+efb8c61 Yêu cầu: lệnh rename
+e3775d8 Điểm xuất phát
+```
