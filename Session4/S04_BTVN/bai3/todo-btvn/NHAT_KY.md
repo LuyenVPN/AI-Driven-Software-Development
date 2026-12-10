@@ -43,3 +43,12 @@ Mỗi chỗ đáng chú ý một dòng. Cột "Quyết định" chỉ ghi một 
 - Bộ kiểm tra ngay khi agent báo xong: 8/8
 - Bộ kiểm tra sau khi em xử lý: 8/8
 - Agent có sửa tệp nào ngoài `todo.js` không: Không (`git status --short` chỉ có `M todo.js`)
+
+
+## 5. Kết quả `git log --oneline`
+
+```text
+6ac5100 Thêm lệnh undone
+662f895 Yêu cầu: lệnh undone
+dd7394b Điểm xuất phát
+```
