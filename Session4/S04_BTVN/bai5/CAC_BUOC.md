@@ -6,7 +6,7 @@ Thư mục làm việc: `bai5/todo-btvn` (mở terminal ngay trong thư mục n�
 
 ## Chặng 1. Điểm xuất phát
 
-- [ ] **Làm gì:** biến thư mục thành repo git và lưu trạng thái ban đầu.
+- [x] **Làm gì:** biến thư mục thành repo git và lưu trạng thái ban đầu.
 - **Gõ gì:**
   ```
   git init
@@ -17,13 +17,13 @@ Thư mục làm việc: `bai5/todo-btvn` (mở terminal ngay trong thư mục n�
 
 ## Chặng 2. Viết khung yêu cầu
 
-- [ ] **Làm gì:** mở `YEU_CAU.md`, đọc đề lệnh `rename` ở đầu tệp, viết khung bốn phần vào khối `text`.
+- [x] **Làm gì:** mở `YEU_CAU.md`, đọc đề lệnh `rename` ở đầu tệp, viết khung bốn phần vào khối `text`.
 - **Gõ gì:** viết xong thì chạy `node kiem_khung.js YEU_CAU.md 5 7`. Có thể xem `../VI_DU_NHAT_KY.md` và ví dụ khung ở `bai1/VI_DU_KHUNG_TOT.md` trước khi viết.
 - **Đạt khi:** bốn nhãn đủ, Tiêu chí hoàn thành 5 đến 7 gạch, mỗi gạch là lệnh cộng kết quả mong đợi.
 
 ## Chặng 3. Commit khung trước khi giao
 
-- [ ] **Làm gì:** lưu khung vào git. Phải làm **trước** khi giao cho agent.
+- [x] **Làm gì:** lưu khung vào git. Phải làm **trước** khi giao cho agent.
 - **Gõ gì:**
   ```
   git add YEU_CAU.md
@@ -33,7 +33,7 @@ Thư mục làm việc: `bai5/todo-btvn` (mở terminal ngay trong thư mục n�
 
 ## Chặng 4. Lưu bản trước
 
-- [ ] **Làm gì:** tạo vài việc rồi lưu kết quả `list` ra tệp để so sánh sau.
+- [x] **Làm gì:** tạo vài việc rồi lưu kết quả `list` ra tệp để so sánh sau.
 - **Gõ gì:**
   ```
   node todo.js add "Đặt phòng họp"
@@ -45,13 +45,13 @@ Thư mục làm việc: `bai5/todo-btvn` (mở terminal ngay trong thư mục n�
 
 ## Chặng 5. Giao cho Antigravity
 
-- [ ] **Làm gì:** mở thư mục `todo-btvn` bằng Antigravity. Ở Settings, đặt chạy lệnh terminal và thay đổi tệp ở mức hỏi trước (không để Auto hay Turbo). Trong panel Agent chọn **Fast**. Dán nguyên văn khung từ `YEU_CAU.md`. Đọc từng thay đổi rồi bấm **Accept** hoặc **Reject**.
+- [x] **Làm gì:** mở thư mục `todo-btvn` bằng Antigravity. Ở Settings, đặt chạy lệnh terminal và thay đổi tệp ở mức hỏi trước (không để Auto hay Turbo). Trong panel Agent chọn **Fast**. Dán nguyên văn khung từ `YEU_CAU.md`. Đọc từng thay đổi rồi bấm **Accept** hoặc **Reject**.
 - **Gõ gì:** không gõ lệnh ở terminal của bạn trong chặng này.
 - **Đạt khi:** agent báo xong và bạn đã quyết định từng thay đổi. Chưa tin lời agent, sang chặng 6. (Tên mục có thể khác theo phiên bản Antigravity; hỏi giảng viên nếu không thấy.)
 
 ## Chặng 6. Kiểm chứng bằng ba nguồn
 
-- [ ] **Làm gì:** kiểm bản agent giao, không dựa vào lời agent.
+- [x] **Làm gì:** kiểm bản agent giao, không dựa vào lời agent.
 - **Gõ gì:**
   ```
   node kiem_tra.js
@@ -65,7 +65,7 @@ Thư mục làm việc: `bai5/todo-btvn` (mở terminal ngay trong thư mục n�
 
 ## Chặng 7. Quyết định và commit
 
-- [ ] **Làm gì:** với mỗi điều đáng chú ý (tệp thừa, dòng in thừa, hàm thừa, lỗi, hoặc "không thấy chỗ hỏng") chọn Giữ, Sửa hoặc Loại bỏ. Điền `NHAT_KY.md`. Chỉ commit những gì bạn quyết định Giữ.
+- [x] **Làm gì:** với mỗi điều đáng chú ý (tệp thừa, dòng in thừa, hàm thừa, lỗi, hoặc "không thấy chỗ hỏng") chọn Giữ, Sửa hoặc Loại bỏ. Điền `NHAT_KY.md`. Chỉ commit những gì bạn quyết định Giữ.
 - **Gõ gì:**
   ```
   git add todo.js NHAT_KY.md

@@ -1,4 +1,4 @@
-// App Todo dòng lệnh theo HOP_DONG.md: add, list, done.
+// App Todo dòng lệnh theo HOP_DONG.md: add, list, done, rename.
 // Bản dựng lại cố định của Lần 0 (người soạn viết, qua 8/8 test lần 0), dùng khi không còn repo buổi 2.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -52,9 +52,24 @@ function done(args) {
   console.log(`Đã xong #${task.id}: ${task.title}`);
 }
 
+function rename(args) {
+  const text = args[0] || '';
+  if (!/^\d+$/.test(text)) fail(`Số việc không hợp lệ: "${text}".`);
+  if (args.length < 2) fail('Thiếu tên mới.');
+  const newTitle = args.slice(1).join(' ').trim();
+  if (newTitle === '') fail('Tên mới không được rỗng.');
+  const data = load();
+  const task = data.tasks.find(t => t.id === Number(text));
+  if (!task) fail(`Không có việc #${text}.`);
+  const oldTitle = task.title;
+  task.title = newTitle;
+  save(data);
+  console.log(`Đã đổi tên #${task.id}: ${oldTitle} -> ${task.title}`);
+}
+
 const [command, ...args] = process.argv.slice(2);
-const commands = { add, list, done };
+const commands = { add, list, done, rename };
 if (!commands[command]) {
-  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số>');
+  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số> | rename <số> "<tên mới>"');
 }
 commands[command](args);
