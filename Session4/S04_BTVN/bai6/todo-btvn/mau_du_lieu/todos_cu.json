@@ -1,0 +1,8 @@
+{
+  "nextId": 4,
+  "tasks": [
+    { "id": 1, "title": "Đặt phòng họp", "done": false },
+    { "id": 2, "title": "Gửi lịch demo", "done": true },
+    { "id": 3, "title": "Soát lại báo cáo tuần", "done": false }
+  ]
+}

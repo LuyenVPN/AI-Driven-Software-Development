@@ -1,0 +1,33 @@
+--- truoc/todo.js
++++ sau/todo.js
+@@ -41,6 +41,19 @@
+   }
+ }
+ 
++function listOpen() {
++  const data = load();
++  return data.tasks.filter(t => !t.done);
++}
++
++function next() {
++  const data = load();
++  const open = data.tasks.filter(t => !t.done).sort((a, b) => a.id - b.id);
++  const task = open[0];
++  console.log('DEBUG open =', open.length);
++  console.log(`Việc tiếp theo: #${task.id}: ${task.title}`);
++}
++
+ function done(args) {
+   const text = args[0] || '';
+   if (!/^\d+$/.test(text)) fail(`Số việc không hợp lệ: "${text}".`);
+@@ -53,8 +66,8 @@
+ }
+ 
+ const [command, ...args] = process.argv.slice(2);
+-const commands = { add, list, done };
++const commands = { add, list, done, next };
+ if (!commands[command]) {
+-  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số>');
++  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số> | next');
+ }
+ commands[command](args);

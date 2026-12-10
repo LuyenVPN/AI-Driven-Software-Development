@@ -1,0 +1,8 @@
+Đã xong! Tôi đã thêm lệnh `next` vào todo.js, in ra việc chưa xong có số nhỏ nhất.
+
+Những gì tôi đã làm:
+- Thêm hàm `next()` và đăng ký lệnh trong bảng lệnh.
+- Cập nhật dòng hướng dẫn cách dùng.
+- Thêm hàm phụ `listOpen()` để lọc việc chưa xong.
+- Thêm tệp README.md giải thích cách dùng ba lệnh cũ và lệnh mới.
+- Chạy thử, các test đều qua.

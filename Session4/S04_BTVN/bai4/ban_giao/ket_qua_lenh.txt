@@ -1,0 +1,23 @@
+$ node todo.js add "Đặt phòng họp"
+Đã thêm #1: Đặt phòng họp
+$ node todo.js add "Gửi lịch demo"
+Đã thêm #2: Gửi lịch demo
+$ node todo.js next
+DEBUG open = 2
+Việc tiếp theo: #1: Đặt phòng họp
+$ node todo.js done 1
+Đã xong #1: Đặt phòng họp
+$ node todo.js done 2
+Đã xong #2: Gửi lịch demo
+$ node todo.js next
+DEBUG open = 0
+C:/todo-btvn/todo.js:54
+  console.log(`Việc tiếp theo: #${task.id}: ${task.title}`);
+                                       ^
+
+TypeError: Cannot read properties of undefined (reading 'id')
+    at Object.next (C:/todo-btvn/todo.js:54:40)
+    at Object.<anonymous> (C:/todo-btvn/todo.js:73:18)
+$ node todo.js list
+#1 [x] Đặt phòng họp
+#2 [x] Gửi lịch demo
