@@ -42,17 +42,17 @@ Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay 
 
 ## Bước 3: lệnh due
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Fast, bật hỏi trước cho cả chạy lệnh terminal và sửa tệp.
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 3` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 3` | 20/20 đạt; hỏng (nếu có): không có |
+| Diff | `git status --short`, `git diff --stat` | Agent đụng các tệp: chỉ `todo.js` (`M todo.js`, 1 file changed, 27 insertions(+), 3 deletions(-)) |
+| Chạy thật | `node todo.js add "Nộp báo cáo" --han 2026-12-18`, `node todo.js add "Họp nhóm" --han 2026-12-20`, `node todo.js due 2026-12-20`, `node todo.js due 2026-13-40` | `due 2026-12-20` in `#4 [ ] Nộp báo cáo (hạn 2026-12-18, quá hạn)` và `#5 [ ] Họp nhóm (hạn 2026-12-20)`; `due 2026-13-40` in `Ngày không hợp lệ: "2026-13-40". Định dạng đúng là YYYY-MM-DD.` và thoát mã 1 |
+| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | Không in gì (mã thoát 0): hai bản giống hệt nhau trên dữ liệu cũ |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Không thấy chỗ hỏng | Giữ | `node kiem_tra.js 3` đạt 20/20, `git status --short` chỉ có `M todo.js`, `todayString()` dùng giờ địa phương của máy, `due` chỉ đọc không ghi `todos.json`, bản lưu dữ liệu cũ khớp 100%. |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: 20/20 | Sau khi xử lý: 20/20
