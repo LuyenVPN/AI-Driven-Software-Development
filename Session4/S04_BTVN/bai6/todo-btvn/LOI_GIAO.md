@@ -41,9 +41,16 @@ Tiêu chí hoàn thành:
 ## Bước 3
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Thêm lệnh `due [<YYYY-MM-DD>]` vào `todo.js` để liệt kê các việc chưa xong có hạn nhỏ hơn hoặc bằng ngày đích (mặc định là ngày hôm nay của máy), sắp xếp theo hạn tăng dần và đánh dấu quá hạn.
+
+Bối cảnh: App Todo chạy bằng Node 22 với tệp chính `todo.js` và dữ liệu lưu trong `todos.json`. Bước 1 và Bước 2 đã hoàn thành: `add` đã hỗ trợ `--han <YYYY-MM-DD>`, đã có hàm kiểm tra ngày hợp lệ `isValidDate`, trường `due` được lưu dạng `YYYY-MM-DD` (việc không hạn không có trường `due`), và `list` đã in `(hạn <ngày>)` cho việc có hạn đồng thời giữ nguyên dữ liệu cũ.
+
+Ràng buộc: Chỉ sửa `todo.js`. Không cài gói npm. Lệnh `due` chỉ đọc, tuyệt đối không ghi sửa `todos.json`. Giữ nguyên hoàn toàn hành vi `add`, `list`, `done` và khả năng đọc dữ liệu cũ. Khi không truyền `<ngày>` phải dùng ngày hôm nay theo giờ máy địa phương (không dùng UTC `toISOString()`). Xếp theo hạn tăng dần, cùng hạn thì số `id` nhỏ trước; chỉ gắn `, quá hạn` khi hạn nhỏ hơn hẳn `<ngày>`. Nếu `<ngày>` sai định dạng hoặc không có thật trên lịch thì in đúng một dòng lý do ra stderr và thoát mã 1.
+
 Tiêu chí hoàn thành:
-- ...
+- Lọc, xếp và đánh dấu quá hạn: có việc chưa xong hạn `2026-12-18` (#1, #4), hạn `2026-12-20` (#2), việc không hạn (#3), hạn `2026-12-30` (#5) và việc đã xong hạn `2026-12-15` (#6), chạy `node todo.js due 2026-12-20` in đúng 3 dòng `#1 [ ] ... (hạn 2026-12-18, quá hạn)`, `#4 [ ] ... (hạn 2026-12-18, quá hạn)`, `#2 [ ] ... (hạn 2026-12-20)`.
+- Không có việc đến hạn: có việc hạn `2026-12-30`, chạy `node todo.js due 2026-12-01` in `Không có việc đến hạn.` và thoát mã 0.
+- Mặc định ngày hôm nay: có việc hạn bằng ngày hôm nay của máy và việc hạn `2999-01-01`, chạy `node todo.js due` chỉ in việc có hạn hôm nay mà không có chữ `, quá hạn`.
+- Ngày không hợp lệ: `node todo.js due 2026-13-40` và `node todo.js due abc` đều in đúng một dòng lý do ra stderr và thoát mã 1.
+- Chỉ đọc và không ảnh hưởng lệnh cũ: sau khi chạy `node todo.js due 2026-12-31`, nội dung `todos.json` không đổi và `node todo.js list` trên dữ liệu cũ vẫn in nguyên như trước.
 ```
