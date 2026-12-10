@@ -19,15 +19,33 @@ function fail(message) {
   process.exit(1);
 }
 
+function isValidDate(str) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+  const [y, m, d] = str.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() + 1 === m && dt.getUTCDate() === d;
+}
+
 function add(args) {
-  const title = args.join(' ').trim();
+  let titleArgs = args;
+  let due = null;
+  const hanIndex = args.indexOf('--han');
+  if (hanIndex !== -1) {
+    if (hanIndex === args.length - 1) fail('Thiếu ngày sau --han.');
+    if (hanIndex !== args.length - 2) fail('Tham số --han <YYYY-MM-DD> phải nằm ở cuối lệnh.');
+    due = args[hanIndex + 1];
+    if (!isValidDate(due)) fail(`Ngày hạn không hợp lệ: "${due}". Định dạng đúng là YYYY-MM-DD.`);
+    titleArgs = args.slice(0, hanIndex);
+  }
+  const title = titleArgs.join(' ').trim();
   if (title === '') fail('Tên việc không được rỗng.');
   const data = load();
   const task = { id: data.nextId, title, done: false };
+  if (due !== null) task.due = due;
   data.tasks.push(task);
   data.nextId += 1;
   save(data);
-  console.log(`Đã thêm #${task.id}: ${task.title}`);
+  console.log(task.due ? `Đã thêm #${task.id}: ${task.title} (hạn ${task.due})` : `Đã thêm #${task.id}: ${task.title}`);
 }
 
 function list() {
@@ -55,6 +73,6 @@ function done(args) {
 const [command, ...args] = process.argv.slice(2);
 const commands = { add, list, done };
 if (!commands[command]) {
-  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số>');
+  fail('Cách dùng: node todo.js add "<tên việc>" [--han <YYYY-MM-DD>] | list | done <số>');
 }
 commands[command](args);
