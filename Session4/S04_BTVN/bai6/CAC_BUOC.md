@@ -22,9 +22,9 @@ Lịch sử git cuối cùng có **9 commit** theo đúng thứ tự trên (1 + 
 
 ## Chặng 0. Chuẩn bị
 
-- [ ] Chạy `node kiem_moi_truong.js` ở gốc gói: mọi dòng `ĐẠT`.
-- [ ] Đọc `HOP_DONG.md` (bản cũ) rồi `HOP_DONG_V2.md` (bản mới). Ghi ra giấy ba điều **bản mới đòi mà bản cũ chưa có**.
-- [ ] Trong `todo-btvn`:
+- [x] Chạy `node kiem_moi_truong.js` ở gốc gói: mọi dòng `ĐẠT`.
+- [x] Đọc `HOP_DONG.md` (bản cũ) rồi `HOP_DONG_V2.md` (bản mới). Ghi ra giấy ba điều **bản mới đòi mà bản cũ chưa có**.
+- [x] Trong `todo-btvn`:
   ```
   git init
   git add .
@@ -35,9 +35,9 @@ Lịch sử git cuối cùng có **9 commit** theo đúng thứ tự trên (1 + 
 
 ## Chặng 1. Thiết kế (không dùng agent)
 
-- [ ] Mở `THIET_KE.md` và điền cả bốn mục: khung tổng, bảng chia ba bước, cách giao từng bước, rủi ro đoán trước.
-- [ ] Chạy `node kiem_khung.js THIET_KE.md 6 10` (kiểm khung tổng: 6 đến 10 gạch tiêu chí).
-- [ ] Commit:
+- [x] Mở `THIET_KE.md` và điền cả bốn mục: khung tổng, bảng chia ba bước, cách giao từng bước, rủi ro đoán trước.
+- [x] Chạy `node kiem_khung.js THIET_KE.md 6 10` (kiểm khung tổng: 6 đến 10 gạch tiêu chí).
+- [x] Commit:
   ```
   git add THIET_KE.md
   git commit -m "Thiết kế: hạn của việc"
@@ -90,15 +90,15 @@ git commit -m "Bước K: <tên bước>"
 
 ## Chặng 5. Thử phá bản cuối
 
-- [ ] Tự nghĩ **ít nhất 2 tình huống ngoài bộ kiểm tra** mà hợp đồng có nói hoặc suy ra được. Chạy từng cái trên bản cuối, chép lệnh và kết quả vào mục "Thử phá" của `TONG_KET.md`.
-- [ ] Mỗi tình huống bị lỗi: quyết định sửa (gửi thêm một lượt cho agent, commit riêng `Sửa: <điều gì>`) hoặc ghi rõ vì sao chấp nhận.
+- [x] Tự nghĩ **ít nhất 2 tình huống ngoài bộ kiểm tra** mà hợp đồng có nói hoặc suy ra được. Chạy từng cái trên bản cuối, chép lệnh và kết quả vào mục "Thử phá" của `TONG_KET.md`.
+- [x] Mỗi tình huống bị lỗi: quyết định sửa (gửi thêm một lượt cho agent, commit riêng `Sửa: <điều gì>`) hoặc ghi rõ vì sao chấp nhận.
 - Gợi ý nơi hay có kẽ hở: tên việc rỗng khi chỉ có `--han`; ngày đúng định dạng nhưng nằm ngoài lịch; dữ liệu có cả việc có hạn lẫn không hạn; `due` đúng vào ngày hôm nay.
 
 ## Chặng 6. Tổng kết
 
-- [ ] Điền `TONG_KET.md` (số liệu ba bước, bài học, so sánh dự đoán rủi ro với thực tế).
-- [ ] Dán kết quả `git log --oneline` và `node kiem_tra.js` (phải `20/20`) vào cuối tệp.
-- [ ] Commit:
+- [x] Điền `TONG_KET.md` (số liệu ba bước, bài học, so sánh dự đoán rủi ro với thực tế).
+- [x] Dán kết quả `git log --oneline` và `node kiem_tra.js` (phải `20/20`) vào cuối tệp.
+- [x] Commit:
   ```
   git add TONG_KET.md
   git commit -m "Tổng kết"
