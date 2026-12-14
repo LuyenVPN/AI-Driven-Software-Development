@@ -1,0 +1,9 @@
+[
+  { "code": "LT-1", "name": "Laptop Dell 01", "borrower": "Nam" },
+  { "code": "LT-2", "name": "Laptop Dell 02", "borrower": null },
+  { "code": "LT-10", "name": "Laptop HP 10", "borrower": "Hà" },
+  { "code": "MC-1", "name": "Máy chiếu Epson", "borrower": "Bình" },
+  { "code": "MC-2", "name": "Máy chiếu Sony", "borrower": null },
+  { "code": "MIC-1", "name": "Micro không dây", "borrower": null },
+  { "code": "WC-1", "name": "Webcam Logitech", "borrower": "Linh" }
+]
