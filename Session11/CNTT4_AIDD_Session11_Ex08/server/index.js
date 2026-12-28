@@ -126,7 +126,7 @@ createServer(async (request, response) => {
     } = JSON.parse(raw);
 
     const isValidDate = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
-    if (!roomId || !owner || !title || !isValidDate || !isValidTimeRange(startTime, endTime)) {
+    if (!roomId || !owner || !title || !isValidDate || !startTime || !endTime || endTime <= startTime) {
       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
     }
 
@@ -244,31 +244,29 @@ createServer(async (request, response) => {
     const bookingId = Number(rescheduleMatch[1]);
     let raw = '';
     for await (const chunk of request) raw += chunk;
-    let body = {};
-    if (raw.trim()) {
-      try {
-        body = JSON.parse(raw);
-      } catch {
-        return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
-      }
-    }
+    const {startTime, endTime} = raw.trim() ? JSON.parse(raw) : {};
 
     const existing = db
       .prepare('SELECT id, room_id AS roomId, status, date, start_time AS startTime, end_time AS endTime FROM bookings WHERE id = ?')
       .get(bookingId);
-    if (!existing) return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
+    if (!existing) {
+      return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
+    }
 
-    const {startTime, endTime} = body ?? {};
     if (!isValidTimeRange(startTime, endTime)) {
-      return send(response, 400, {error: 'Giờ không hợp lệ'});
+      return send(response, 400, {error: 'Giờ bắt đầu hoặc kết thúc không hợp lệ'});
+    }
+
+    if (existing.status !== 'booked') {
+      return send(response, 409, {error: 'Không thể đổi giờ lịch đã hủy'});
     }
 
     const current = getCurrentLocalDateTime();
-    if (existing.status !== 'booked' || !isBookingNotStarted(existing, current)) {
-      return send(response, 409, {error: 'Không thể đổi giờ lịch đã hủy hoặc đã bắt đầu'});
+    if (!isBookingNotStarted(existing, current)) {
+      return send(response, 409, {error: 'Không thể đổi giờ lịch đã bắt đầu hoặc đã qua'});
     }
 
-    return send(response, 501, {error: 'Chức năng đổi giờ chưa được hoàn thiện'});
+    return send(response, 501, {error: 'Chưa triển khai lưu giờ mới'});
   }
   if (url.pathname.startsWith('/api/')) {
     return send(response, 404, {error: 'Không tìm thấy'});
