@@ -1,6 +1,6 @@
 # Đặt phòng họp — Bản 0.2 (Session 12 BTVN)
 
-- **Địa chỉ bản chạy trên mạng:** _(Chưa có môi trường cloud tự động kết nối trong phiên làm việc; chạy trực tiếp bằng `npm start` tại `http://localhost:5191` hoặc deploy nhanh theo [docs/deploy.md](./docs/deploy.md). Nếu nộp kèm video quay `npm start`, dán link video vào đây)_
+- **Địa chỉ bản chạy:** Chạy cục bộ trên máy tại `http://localhost:5191` bằng lệnh `npm start` _(lý do không đưa lên mạng: chỉ chạy local trên máy cá nhân; có sẵn hướng dẫn deploy cloud tại [docs/deploy.md](./docs/deploy.md))_
 - **Kho lưu trữ GitHub:** https://github.com/LuyenVPN/AI-Driven-Software-Development (thư mục `Session12/CNTT4_AIDD_Session12_BTVN`, tag `v0.1` và `v0.2`)
 - **Phiên bản hiện tại:** `v0.2` (xem chi tiết tại [CHANGELOG.md](./CHANGELOG.md))
 

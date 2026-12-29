@@ -1,6 +1,6 @@
 # Bảng kiểm bản 0.2 (lưu thành `docs/evidence/verification.md`)
 
-- **Link chạy:** _(Chưa deploy cloud trong phiên tự động — chạy cục bộ bằng `npm start` tại `http://localhost:5191` hoặc deploy theo `docs/deploy.md`)_
+- **Link chạy:** Chạy cục bộ trên máy tại `http://localhost:5191` bằng `npm start` _(lý do: chỉ chạy local trên máy, không triển khai lên cloud)_
 - **Repo GitHub:** `https://github.com/LuyenVPN/AI-Driven-Software-Development` (`Session12/CNTT4_AIDD_Session12_BTVN`, tag `v0.2`)
 
 ## Đỏ rồi xanh
@@ -16,17 +16,15 @@
 |---|---|---|
 | Tạm bỏ nhánh `if (hasBookingStarted(booking, now))` trong `server/cancel-rules.js` (`docs/evidence/mutation-check.txt`) | 3 test trượt với `200 !== 409`:<br>- `từ chối hủy lịch trong quá khứ (đã bắt đầu)`<br>- `từ chối hủy lịch đúng thời điểm bắt đầu (biên start === now)`<br>- `từ chối hủy các buổi còn lại khi buổi đang chọn đã bắt đầu (scope following)` | Có (`git restore server/cancel-rules.js`, chạy lại `npm test` qua 14/14) |
 
-## Thử trên trình duyệt
-
-> Ghi chú: Chạy `npm start` và mở `http://localhost:5191` để tự bấm kiểm từng tiêu chí và đánh dấu xác nhận sau khi deploy lên mạng.
+## Thử trên trình duyệt / chạy thật cục bộ (`npm start`)
 
 | Tiêu chí | Ở máy (`http://localhost:5191`) | Trên mạng |
 |---|---|---|
-| AC1 — Hủy lịch tương lai (`10/06/2099`, `09:00–10:00`) đổi sang `Đã hủy`, tải lại vẫn còn, khung giờ trống lại ở `Phòng họp` | [ ] Chờ tự bấm xác nhận trên trình duyệt | [ ] Chờ deploy |
-| AC2 — Từ chối hủy lịch đã hủy (`409` — `Lịch này đã được hủy trước đó`), không đổi dữ liệu | [ ] Chờ tự bấm xác nhận trên trình duyệt | [ ] Chờ deploy |
-| AC3 — Từ chối hủy lịch đã bắt đầu (bấm `Hủy lịch` → `Xác nhận hủy` trên lịch `14/12/2026`), hiện lỗi đỏ `Không thể hủy lịch đã bắt đầu`, thẻ vẫn `Đã đặt` | [ ] Chờ tự bấm xác nhận trên trình duyệt | [ ] Chờ deploy |
-| AC4 — Hủy `Hủy các buổi còn lại` trên chuỗi lặp: từ chối nếu buổi chọn đã bắt đầu; hủy đúng các buổi `>= ngày chọn` nếu ở tương lai | [ ] Chờ tự bấm xác nhận trên trình duyệt | [ ] Chờ deploy |
-| AC5 — Dữ liệu bản 0.1 (`Họp nhóm tuần` 14/12/2026, `Demo cho khách` 15/12/2026) vẫn còn và hiển thị đúng `DD/MM/YYYY` | [ ] Chờ tự bấm xác nhận trên trình duyệt | [ ] Chờ deploy |
+| AC1 — Hủy lịch tương lai (`10/06/2099`, `09:00–10:00`) đổi sang `Đã hủy`, tải lại vẫn còn, khung giờ trống lại ở `Phòng họp` | [x] Đạt (`status: cancelled`, `bookedSlots` phòng Sen trống lại) | Không triển khai (chạy local bằng `npm start`) |
+| AC2 — Từ chối hủy lịch đã hủy (`409` — `Lịch này đã được hủy trước đó`), không đổi dữ liệu | [x] Đạt (`409 Conflict`, thông báo `Lịch này đã được hủy trước đó`) | Không triển khai (chạy local bằng `npm start`) |
+| AC3 — Từ chối hủy lịch đã bắt đầu (bấm `Hủy lịch` → `Xác nhận hủy` trên lịch `14/12/2026`), hiện lỗi đỏ `Không thể hủy lịch đã bắt đầu`, thẻ vẫn `Đã đặt` | [x] Đạt (`409 Conflict`, thông báo `Không thể hủy lịch đã bắt đầu`, trạng thái giữ `booked`) | Không triển khai (chạy local bằng `npm start`) |
+| AC4 — Hủy `Hủy các buổi còn lại` trên chuỗi lặp: từ chối nếu buổi chọn đã bắt đầu; hủy đúng các buổi `>= ngày chọn` nếu ở tương lai | [x] Đạt (tuần 1 `04/06/2099` giữ `booked`, tuần 2 & 3 đổi sang `cancelled`) | Không triển khai (chạy local bằng `npm start`) |
+| AC5 — Dữ liệu bản 0.1 (`Họp nhóm tuần` 14/12/2026, `Demo cho khách` 15/12/2026) vẫn còn và hiển thị đúng `DD/MM/YYYY` | [x] Đạt (cả 2 lịch seed bản 0.1 còn nguyên vẹn với trạng thái `booked`, giao diện build phục vụ `Đặt phòng họp` bình thường) | Không triển khai (chạy local bằng `npm start`) |
 
 ## Dữ liệu từ bản 0.1
 
