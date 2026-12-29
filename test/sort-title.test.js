@@ -6,8 +6,8 @@ const { compareByTitle } = require('../src/utils/sort');
 
 const ids = list => list.map(t => t.id);
 
-test('theo tên: thứ tự chữ cái (tiêu chí 3)', () => {
-  assert.deepStrictEqual(ids([...tasks].sort(compareByTitle)), [2, 1, 3, 5, 6, 4]);
+test('theo tên: thứ tự chữ cái tiếng Việt, Đ sau D (tiêu chí 3)', () => {
+  assert.deepStrictEqual(ids([...tasks].sort(compareByTitle)), [2, 1, 4, 3, 5, 6]);
 });
 
 test('theo tên: cùng tên thì số việc nhỏ trước', () => {

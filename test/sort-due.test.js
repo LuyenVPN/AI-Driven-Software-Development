@@ -7,10 +7,10 @@ const { compareByDue } = require('../src/utils/sort');
 const ids = list => list.map(t => t.id);
 
 test('theo hạn: hạn sớm trước, việc #4 chưa có hạn ở cuối (tiêu chí 1)', () => {
-  assert.equal(ids([...tasks].sort(compareByDue)).length, 6);
+  assert.deepStrictEqual(ids([...tasks].sort(compareByDue)), [1, 2, 5, 3, 6, 4]);
 });
 
-test.skip('theo hạn: việc chưa có hạn đứng sau việc có hạn', () => {
+test('theo hạn: việc chưa có hạn đứng sau việc có hạn', () => {
   const noDue = { id: 4, due_date: null };
   const late = { id: 6, due_date: '2026-12-18' };
   assert.ok(compareByDue(noDue, late) > 0);

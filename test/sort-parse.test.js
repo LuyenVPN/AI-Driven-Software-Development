@@ -12,4 +12,5 @@ test('đọc sort: nhận đúng ba giá trị', () => {
 test('đọc sort: giá trị lạ, rỗng, viết hoa trả null (tiêu chí 5, 6, 7)', () => {
   assert.equal(parseSort('abc'), null);
   assert.equal(parseSort(''), null);
+  assert.equal(parseSort('DUE_DATE'), null);
 });
