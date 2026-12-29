@@ -38,7 +38,15 @@ export default function MyBookingsView() {
         body: JSON.stringify({scope}),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Không thể hủy lịch');
+      if (!response.ok) {
+        if (response.status === 409) {
+          const refresh = await fetch('/api/bookings?owner=Nam');
+          if (refresh.ok) {
+            setBookings(await refresh.json());
+          }
+        }
+        throw new Error(result.error || 'Không thể hủy lịch');
+      }
       const cancelledIds = new Set(
         Array.isArray(result.cancelledIds) ? result.cancelledIds : [confirmTarget.id],
       );
@@ -48,6 +56,7 @@ export default function MyBookingsView() {
       setConfirmTarget(null);
     } catch (err) {
       setError(err.message);
+      setConfirmTarget(null);
     } finally {
       setCancelling(false);
     }
