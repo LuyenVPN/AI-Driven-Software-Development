@@ -1,0 +1,83 @@
+﻿
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (136.1652ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (13.7895ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (7.1966ms)
+✔ hai lịch liền kề đều được nhận (25.5984ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (29.6849ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (17.9783ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (45.9114ms)
+✔ hủy lịch không tồn tại trả 404 (2.3852ms)
+✔ từ chối hủy lịch đã hủy trước đó (scope single) (174.9682ms)
+✔ từ chối hủy các buổi còn lại khi lịch đang chọn đã hủy (scope following) (46.4345ms)
+✖ từ chối hủy lịch trong quá khứ (đã bắt đầu) (49.0438ms)
+✖ từ chối hủy lịch đúng thời điểm bắt đầu (biên start === now) (160.6707ms)
+✖ từ chối hủy các buổi còn lại khi buổi đang chọn đã bắt đầu (scope following) (40.4925ms)
+✔ cho phép hủy lịch chưa bắt đầu (1 phút trước giờ bắt đầu) (176.5962ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 11
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 825.8113
+
+✖ failing tests:
+
+test at tests\cancel-rules.test.js:49:1
+✖ từ chối hủy lịch trong quá khứ (đã bắt đầu) (49.0438ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/luyen/OneDrive/M%C3%A1y%20t%C3%ADnh/HocIT/AI%20Driven%20Software%20Development/Session12/CNTT4_AIDD_Session12_BTVN/tests/cancel-rules.test.js:57:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel-rules.test.js:64:1
+✖ từ chối hủy lịch đúng thời điểm bắt đầu (biên start === now) (160.6707ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/luyen/OneDrive/M%C3%A1y%20t%C3%ADnh/HocIT/AI%20Driven%20Software%20Development/Session12/CNTT4_AIDD_Session12_BTVN/tests/cancel-rules.test.js:74:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel-rules.test.js:84:1
+✖ từ chối hủy các buổi còn lại khi buổi đang chọn đã bắt đầu (scope following) (40.4925ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/luyen/OneDrive/M%C3%A1y%20t%C3%ADnh/HocIT/AI%20Driven%20Software%20Development/Session12/CNTT4_AIDD_Session12_BTVN/tests/cancel-rules.test.js:93:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
