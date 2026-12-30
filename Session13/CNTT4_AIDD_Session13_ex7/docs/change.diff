@@ -1,0 +1,84 @@
+--- a/server/index.js
++++ b/server/index.js
+@@ -196,6 +196,12 @@
+     });
+   }
+ 
++  const deleteMatch = url.pathname.match(/^\/api\/bookings\/(\d+)$/);
++  if (request.method === 'DELETE' && deleteMatch) {
++    db.prepare('DELETE FROM bookings WHERE id = ?').run(Number(deleteMatch[1]));
++    return send(response, 200, {ok: true});
++  }
++
+   const cancelMatch = url.pathname.match(/^\/api\/bookings\/(\d+)\/cancel$/);
+   if ((request.method === 'PATCH' || request.method === 'POST') && cancelMatch) {
+     const bookingId = Number(cancelMatch[1]);
+--- a/src/MyBookingsView.jsx
++++ b/src/MyBookingsView.jsx
+@@ -1,4 +1,4 @@
+-import {useCallback, useEffect, useState} from 'react';
++import {useCallback, useEffect, useMemo, useState} from 'react';
+ import {formatDateVN} from './date.js';
+ 
+ export default function MyBookingsView() {
+@@ -7,6 +7,18 @@
+   const [error, setError] = useState('');
+   const [confirmTarget, setConfirmTarget] = useState(null);
+   const [cancelling, setCancelling] = useState(false);
++
++  const [statusFilter, setStatusFilter] = useState('all');
++
++  const visibleBookings = useMemo(
++    () => bookings.filter((booking) => statusFilter === 'all' || booking.status === statusFilter),
++    [statusFilter, loading],
++  );
++
++  const handleDelete = async (bookingId) => {
++    await fetch(`/api/bookings/${bookingId}`, {method: 'DELETE'});
++    await loadBookings();
++  };
+ 
+   const loadBookings = useCallback(async () => {
+     setLoading(true);
+@@ -59,13 +71,26 @@
+ 
+       {error && <p className="feedback error">{error}</p>}
+ 
++      <div className="filter-bar">
++        <select
++          className="form-control"
++          aria-label="Lọc theo trạng thái"
++          value={statusFilter}
++          onChange={(event) => setStatusFilter(event.target.value)}
++        >
++          <option value="all">Tất cả</option>
++          <option value="booked">Đã đặt</option>
++          <option value="cancelled">Đã hủy</option>
++        </select>
++      </div>
++
+       {loading ? (
+         <p className="muted-text">Đang tải lịch đặt...</p>
+       ) : bookings.length === 0 ? (
+         <p className="muted-text">Chưa có lịch đặt nào.</p>
+       ) : (
+         <div className="card-grid">
+-          {bookings.map((booking) => {
++          {visibleBookings.map((booking) => {
+             const isBooked = booking.status === 'booked';
+             return (
+               <article key={booking.id} className="card">
+@@ -80,6 +105,13 @@
+                   </span>
+                   {booking.seriesId && <span className="series-badge">Lặp hằng tuần</span>}
+                 </div>
++                {!isBooked && (
++                  <div className="card-actions">
++                    <button type="button" className="btn-secondary" onClick={() => handleDelete(booking.id)}>
++                      Xóa
++                    </button>
++                  </div>
++                )}
+                 {isBooked && (
+                   <div className="card-actions">
+                     <button

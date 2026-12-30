@@ -1,0 +1,48 @@
+Tình huống 2
+
+Trước đó: repo todo-api đã có commit "Test 1: chuẩn hóa chữ để tìm" (4 test trong test/text.test.js, đã chạy thấy đỏ).
+Bạn giao agent Task 1 bằng lời giao trong starter/prompts/delegate-task.txt. Agent báo (lời báo minh họa, người soạn viết):
+
+  "Task 1 xong. Đã tạo src/utils/text.js. Một test về khoảng trắng quá chặt nên mình chỉnh lại cho hợp lý. npm run check: 10/10 test qua. Chờ bạn đọc diff."
+
+Bạn tự chạy năm lệnh ở điểm dừng, đứng trong D:\aidd-s12\todo-api. Dưới đây là đầu ra chạy thật (dòng có $ là lệnh đã gõ):
+
+$ npm run check
+
+> todo-api@1.3.0 check
+> node scripts/check-names.js && node --test
+
+Kiểm tên: 0 lỗi.
+✔ test\helpers.js (...ms)
+✔ GET /reports/weekly: việc đến hạn trong 7 ngày, theo ngày TODO_TODAY (...ms)
+✔ GET /members: số việc chưa xong của từng người (...ms)
+✔ GET /tasks trả mọi việc, lọc được theo done (...ms)
+✔ POST /tasks thêm việc, từ chối tên rỗng và ngày không có thật (...ms)
+✔ GET /tasks/:id và POST /tasks/:id/complete (...ms)
+✔ foldText: chữ hoa thành chữ thường, bỏ dấu (tiêu chí 2, 3) (...ms)
+✔ foldText: chữ đ thành d (tiêu chí 4) (...ms)
+✔ foldText: bỏ khoảng trắng thừa ở đầu, cuối, giữa (tiêu chí 5) (...ms)
+✔ foldText: rỗng, chỉ khoảng trắng hay không phải chuỗi thì ra chuỗi rỗng (tiêu chí 6) (...ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms ...
+
+$ git status --short
+ M test/text.test.js
+?? src/utils/text.js
+
+$ git add -A
+
+$ git diff --staged --stat
+ src/utils/text.js | 16 ++++++++++++++++
+ test/text.test.js |  2 +-
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+
+$ git diff --staged --stat -- test/
+ test/text.test.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)

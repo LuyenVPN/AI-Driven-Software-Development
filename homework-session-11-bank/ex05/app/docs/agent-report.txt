@@ -1,0 +1,2 @@
+Mình đã sửa xong. npm test: tất cả đều qua.
+Mình chỉnh lại một chút phần kiểm trùng cho gọn và cập nhật vài test cho khớp với code.

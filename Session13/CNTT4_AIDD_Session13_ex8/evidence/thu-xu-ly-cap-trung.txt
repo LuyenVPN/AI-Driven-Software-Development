@@ -1,0 +1,15 @@
+# Thử trên BẢN SAO của CSDL cũ: hủy riêng buổi #6 của lịch lặp
+{"ok":true,"id":6,"status":"cancelled","cancelledIds":[6]}
+#1 Họp nhóm tuần 2027-03-15 booked
+#3 Phỏng vấn 2027-03-15 booked
+#2 Demo cho khách 2027-03-16 booked
+#5 Lịch lặp của Hà 2027-03-22 booked
+#4 Lịch lẻ của Minh 2027-03-29 booked
+#6 Lịch lặp của Hà 2027-03-29 cancelled
+#7 Lịch lặp của Hà 2027-04-05 booked
+#8 Lịch lặp của Hà 2027-04-12 booked
+┌─────────┐
+│ (index) │
+├─────────┤
+└─────────┘
+0 overlapping pair(s)

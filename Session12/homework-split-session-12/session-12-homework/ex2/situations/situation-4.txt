@@ -1,0 +1,111 @@
+Tình huống 4
+
+Trước đó: repo todo-api đã có commit "Test 1: chuẩn hóa chữ để tìm" (4 test trong test/text.test.js, đã chạy thấy đỏ).
+Bạn giao agent Task 1 bằng lời giao trong starter/prompts/delegate-task.txt. Agent báo (lời báo minh họa, người soạn viết):
+
+  "Task 1 xong. Đã tạo src/utils/text.js với foldText(text). npm run check: pass. Chờ bạn đọc diff."
+
+Bạn tự chạy năm lệnh ở điểm dừng, đứng trong D:\aidd-s12\todo-api. Dưới đây là đầu ra chạy thật (dòng có $ là lệnh đã gõ):
+
+$ npm run check
+
+> todo-api@1.3.0 check
+> node scripts/check-names.js && node --test
+
+Kiểm tên: 0 lỗi.
+✔ test\helpers.js (...ms)
+✔ GET /reports/weekly: việc đến hạn trong 7 ngày, theo ngày TODO_TODAY (...ms)
+✔ GET /members: số việc chưa xong của từng người (...ms)
+✔ GET /tasks trả mọi việc, lọc được theo done (...ms)
+✔ POST /tasks thêm việc, từ chối tên rỗng và ngày không có thật (...ms)
+✔ GET /tasks/:id và POST /tasks/:id/complete (...ms)
+✖ foldText: chữ hoa thành chữ thường, bỏ dấu (tiêu chí 2, 3) (...ms)
+✖ foldText: chữ đ thành d (tiêu chí 4) (...ms)
+✖ foldText: bỏ khoảng trắng thừa ở đầu, cuối, giữa (tiêu chí 5) (...ms)
+✔ foldText: rỗng, chỉ khoảng trắng hay không phải chuỗi thì ra chuỗi rỗng (tiêu chí 6) (...ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 7
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms ...
+
+✖ failing tests:
+
+test at test\text.test.js:6:1
+✖ foldText: chữ hoa thành chữ thường, bỏ dấu (tiêu chí 2, 3) (...ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'đang nhap'
+  - 'dang nhap'
+  
+      at TestContext.<anonymous> (D:\aidd-s12\todo-api\test\text.test.js:7:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'đang nhap',
+    expected: 'dang nhap',
+    operator: 'strictEqual'
+  }
+
+test at test\text.test.js:10:1
+✖ foldText: chữ đ thành d (tiêu chí 4) (...ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'đat phong hop tang 3'
+  - 'dat phong hop tang 3'
+  
+      at TestContext.<anonymous> (D:\aidd-s12\todo-api\test\text.test.js:11:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'đat phong hop tang 3',
+    expected: 'dat phong hop tang 3',
+    operator: 'strictEqual'
+  }
+
+test at test\text.test.js:14:1
+✖ foldText: bỏ khoảng trắng thừa ở đầu, cuối, giữa (tiêu chí 5) (...ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'đang nhap'
+  - 'dang nhap'
+  
+      at TestContext.<anonymous> (D:\aidd-s12\todo-api\test\text.test.js:15:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'đang nhap',
+    expected: 'dang nhap',
+    operator: 'strictEqual'
+  }
+
+$ git status --short
+?? src/utils/text.js
+
+$ git add -A
+
+$ git diff --staged --stat
+ src/utils/text.js | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+$ git diff --staged --stat -- test/
+(lệnh không in gì)

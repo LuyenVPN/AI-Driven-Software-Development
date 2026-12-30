@@ -1,0 +1,30 @@
+Đặt "Lịch lẻ của Minh", Phòng Sen, 2027-03-29 09:00-10:00
+  Web trả lời: Đã đặt phòng
+  [ảnh] sau-khi-sua-1-lich-le.png
+Đặt "Lịch lặp của Hà", Phòng Sen, 2027-03-22 09:00-10:00, lặp 4 tuần
+  Web trả lời: Trùng lịch một số tuần / Các ngày sau đã có lịch đặt trong khung giờ 09:00–10:00: / 29/03/2027 / Còn 3 tuần trống. Bạn có muốn đặt các tuần còn trống không? / Hủy thao tác / Đặt các tuần còn trống
+  [ảnh] sau-khi-sua-2-lich-lap.png
+  CSDL:
+    #1 Họp nhóm tuần | Phòng Sen | 2027-03-15 09:00-10:00 | booked
+    #3 Phỏng vấn | Phòng Trúc | 2027-03-15 13:30-14:30 | booked
+    #2 Demo cho khách | Phòng Mai | 2027-03-16 14:00-15:30 | booked
+    #4 Lịch lẻ của Minh | Phòng Sen | 2027-03-29 09:00-10:00 | booked
+Bấm "Hủy thao tác"
+  CSDL:
+    #1 Họp nhóm tuần | Phòng Sen | 2027-03-15 09:00-10:00 | booked
+    #3 Phỏng vấn | Phòng Trúc | 2027-03-15 13:30-14:30 | booked
+    #2 Demo cho khách | Phòng Mai | 2027-03-16 14:00-15:30 | booked
+    #4 Lịch lẻ của Minh | Phòng Sen | 2027-03-29 09:00-10:00 | booked
+Màn Phòng họp ngày 2027-03-29, thẻ Phòng Sen: Phòng Sen / Sức chứa: 6 người / 09:00–10:00 đã đặt / Đặt phòng này
+  [ảnh] sau-khi-sua-3-phong-sen-29-03.png
+Đặt "Lịch lặp của Hà", Phòng Sen, 2027-03-22 09:00-10:00, lặp 4 tuần
+  Web trả lời: Trùng lịch một số tuần / Các ngày sau đã có lịch đặt trong khung giờ 09:00–10:00: / 29/03/2027 / Còn 3 tuần trống. Bạn có muốn đặt các tuần còn trống không? / Hủy thao tác / Đặt các tuần còn trống
+Bấm "Đặt các tuần còn trống": Đã đặt 3 buổi hằng tuần
+  CSDL:
+    #1 Họp nhóm tuần | Phòng Sen | 2027-03-15 09:00-10:00 | booked
+    #3 Phỏng vấn | Phòng Trúc | 2027-03-15 13:30-14:30 | booked
+    #2 Demo cho khách | Phòng Mai | 2027-03-16 14:00-15:30 | booked
+    #5 Lịch lặp của Hà | Phòng Sen | 2027-03-22 09:00-10:00 | booked
+    #4 Lịch lẻ của Minh | Phòng Sen | 2027-03-29 09:00-10:00 | booked
+    #6 Lịch lặp của Hà | Phòng Sen | 2027-04-05 09:00-10:00 | booked
+    #7 Lịch lặp của Hà | Phòng Sen | 2027-04-12 09:00-10:00 | booked

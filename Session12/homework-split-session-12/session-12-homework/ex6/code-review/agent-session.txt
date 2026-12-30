@@ -1,0 +1,22 @@
+Ghi lại phiên agent sáng 17/12/2026 (minh họa do người soạn viết, không phải đầu ra ghi lại của một lần chạy thật).
+Thư mục todo-sx mở trong Antigravity IDE; agent tự sửa tệp trong dự án mà không hỏi lại, Hà không mở phần thay đổi. Repo có AGENTS.md của nhóm.
+Mỗi task một lời giao theo khuôn starter/prompts/delegate-task.txt; giữa hai task Nam commit test, Hà commit mã.
+
+Lượt 1 (sau commit "Test 1: so sánh theo hạn"):
+  Nam: "Làm Task 1 của plan docs/plans/sort.md, chỉ Task 1.
+        Test của Task 1 mình đã viết ở test/sort-due.test.js, đã chạy thấy đỏ và đã commit. [...]"
+  Agent: "Đã tạo src/utils/sort.js với compareByDue (hạn sớm trước, cùng hạn thì số việc nhỏ trước).
+          Đã chạy npm run check: Kiểm tên: 0 lỗi. tests 9, pass 8, fail 0. Task 1 xong, dừng để bạn đọc diff."
+  Hà commit "Task 1: so sánh theo hạn".
+
+Lượt 2 (sau commit "Test 2: đọc tham số sort"):
+  Nam: "Làm Task 2 của plan [...], chỉ Task 2. Test của Task 2 mình đã viết ở test/sort-parse.test.js [...]"
+  Agent: "Đã thêm parseSort vào src/utils/sort.js, nhận due_date, -due_date, title, giá trị khác trả null.
+          npm run check: Kiểm tên: 0 lỗi. tests 11, pass 10, fail 0. Task 2 xong."
+  Hà commit "Task 2: đọc tham số sort".
+
+Lượt 3 (sau commit "Test 3: so sánh theo tên"):
+  Nam: "Làm Task 3 của plan [...], chỉ Task 3. Test của Task 3 mình đã viết ở test/sort-title.test.js [...]"
+  Agent: "Đã thêm compareByTitle (xếp theo tên, cùng tên thì số việc nhỏ trước). Mã gọn, dùng chung cách xếp cho Task 4.
+          npm run check: Kiểm tên: 0 lỗi. tests 13, pass 12, fail 0. Ba task đầu đã xong, test xanh hết."
+  Hà commit "Task 3: so sánh theo tên".

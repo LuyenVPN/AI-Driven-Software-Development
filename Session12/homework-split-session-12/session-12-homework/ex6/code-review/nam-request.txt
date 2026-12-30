@@ -1,0 +1,6 @@
+Nam nhờ bạn (thứ Năm 17/12/2026, 11:00):
+"Plan sắp xếp mà bạn soát ở buổi 8, chị Linh duyệt rồi. Sáng nay mình làm ba task đầu theo TDD: mỗi task mình tự viết test,
+chạy thấy đỏ, commit "Test k", rồi giao agent viết mã cho xanh. Mình phải đi họp nên nhờ Hà ngồi máy: agent báo xanh là Hà
+commit "Task k" giúp mình. Hà vội nên để agent trong Antigravity tự làm, không mở diff (agent-session.txt là lời giao và lời báo).
+Trước khi giao Task 4, bạn soát giúp ba commit Task: test có còn như mình viết không, mã có đúng spec không.
+Chỗ nào chưa được thì sửa, ghi nhật ký, commit một commit mới. Không sửa lịch sử cũ, không đụng spec, plan, dữ liệu."

@@ -1,0 +1,10 @@
+Đặt "Lịch lẻ tuần đầu", Phòng Sen, 2027-03-22 09:00-10:00
+  Web trả lời: Đã đặt phòng
+Đặt "Lịch lặp của Hà", Phòng Sen, 2027-03-22 09:00-10:00, lặp 4 tuần
+  Web trả lời: Trùng lịch một số tuần / Các ngày sau đã có lịch đặt trong khung giờ 09:00–10:00: / 22/03/2027 / Còn 3 tuần trống. Bạn có muốn đặt các tuần còn trống không? / Hủy thao tác / Đặt các tuần còn trống
+  [ảnh] trung-tuan-dau-sau-khi-sua-1-trung-tuan-dau.png
+  CSDL:
+    #1 Họp nhóm tuần | Phòng Sen | 2027-03-15 09:00-10:00 | booked
+    #3 Phỏng vấn | Phòng Trúc | 2027-03-15 13:30-14:30 | booked
+    #2 Demo cho khách | Phòng Mai | 2027-03-16 14:00-15:30 | booked
+    #4 Lịch lẻ tuần đầu | Phòng Sen | 2027-03-22 09:00-10:00 | booked

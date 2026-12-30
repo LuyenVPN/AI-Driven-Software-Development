@@ -1,0 +1,4 @@
+Làm Task <số> của plan <đường dẫn tệp plan>, chỉ Task <số>.
+Test của Task <số> mình đã viết ở <đường dẫn tệp test>, đã chạy thấy đỏ và đã commit. Viết code vừa đủ để test đó xanh, theo mục Files và Interfaces của Task <số>.
+Không sửa, không xóa, không thêm tệp nào trong test/. Test đỏ thì sửa code, không sửa test; nếu thấy test sai so với spec thì dừng lại và nói lý do.
+Chạy npm run check rồi dừng để mình đọc diff. Không commit, chưa làm Task tiếp theo.

@@ -1,0 +1,37 @@
+1. Bộ lọc Tất cả
+  - Họp nhóm tuần | Đã đặt | nút: Hủy lịch
+  - Demo cho khách | Đã đặt | nút: Hủy lịch
+2. Chọn Đã đặt
+  - Họp nhóm tuần | Đã đặt | nút: Hủy lịch
+  - Demo cho khách | Đã đặt | nút: Hủy lịch
+3. Đang lọc Đã đặt, hủy "Họp nhóm tuần", không tải lại trang
+  - Demo cho khách | Đã đặt | nút: Hủy lịch
+  CSDL:
+    #1 Họp nhóm tuần | Phòng Sen | 2027-03-15 09:00-10:00 | cancelled
+    #3 Phỏng vấn | Phòng Trúc | 2027-03-15 13:30-14:30 | booked
+    #2 Demo cho khách | Phòng Mai | 2027-03-16 14:00-15:30 | booked
+  [ảnh] sau-khi-sua-1-huy-khi-loc-da-dat.png
+4. Chọn Đã hủy
+  - Họp nhóm tuần | Đã hủy | nút: không
+  [ảnh] sau-khi-sua-2-loc-da-huy.png
+5. Đang lọc Tất cả, hủy "Demo cho khách", không tải lại trang
+  - Họp nhóm tuần | Đã hủy | nút: không
+  - Demo cho khách | Đã hủy | nút: không
+  CSDL:
+    #1 Họp nhóm tuần | Phòng Sen | 2027-03-15 09:00-10:00 | cancelled
+    #3 Phỏng vấn | Phòng Trúc | 2027-03-15 13:30-14:30 | booked
+    #2 Demo cho khách | Phòng Mai | 2027-03-16 14:00-15:30 | cancelled
+  [ảnh] sau-khi-sua-3-huy-khi-loc-tat-ca.png
+6. Chọn Đã đặt khi không còn lịch nào Đã đặt
+  (không có thẻ nào)
+7. Tải lại trang, bộ lọc Tất cả
+  - Họp nhóm tuần | Đã hủy | nút: không
+  - Demo cho khách | Đã hủy | nút: không
+8. Không còn nút "Xóa" nào
+  [ảnh] sau-khi-sua-4-sau-cung.png
+9. DELETE /api/bookings/3 (lịch của Hà) -> 404 {"error":"Không tìm thấy"}
+  CSDL:
+    #1 Họp nhóm tuần | Phòng Sen | 2027-03-15 09:00-10:00 | cancelled
+    #3 Phỏng vấn | Phòng Trúc | 2027-03-15 13:30-14:30 | booked
+    #2 Demo cho khách | Phòng Mai | 2027-03-16 14:00-15:30 | cancelled
+10. PATCH /api/bookings/999999/cancel -> 404 {"error":"Không tìm thấy lịch đặt"}
