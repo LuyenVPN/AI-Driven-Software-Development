@@ -1,0 +1,68 @@
+
+> test
+> node --test "test/*.test.js"
+
+TAP version 13
+# Subtest: wash 4.9 kg costs 73500
+ok 1 - wash 4.9 kg costs 73500
+  ---
+  duration_ms: 156.4264
+  type: 'test'
+  ...
+# Subtest: wash 5 kg costs 67500
+ok 2 - wash 5 kg costs 67500
+  ---
+  duration_ms: 15.8712
+  type: 'test'
+  ...
+# Subtest: wash 5.1 kg costs 68850
+ok 3 - wash 5.1 kg costs 68850
+  ---
+  duration_ms: 7.0743
+  type: 'test'
+  ...
+# Subtest: wash_dry 4.9 kg costs 98000
+ok 4 - wash_dry 4.9 kg costs 98000
+  ---
+  duration_ms: 6.695
+  type: 'test'
+  ...
+# Subtest: wash_dry 5 kg costs 90000
+ok 5 - wash_dry 5 kg costs 90000
+  ---
+  duration_ms: 6.7876
+  type: 'test'
+  ...
+# Subtest: wash_dry 7 kg costs 126000
+ok 6 - wash_dry 7 kg costs 126000
+  ---
+  duration_ms: 6.7547
+  type: 'test'
+  ...
+# Subtest: wash_iron 4.9 kg costs 147000
+ok 7 - wash_iron 4.9 kg costs 147000
+  ---
+  duration_ms: 6.5602
+  type: 'test'
+  ...
+# Subtest: wash_iron 5 kg costs 135000
+ok 8 - wash_iron 5 kg costs 135000
+  ---
+  duration_ms: 6.7905
+  type: 'test'
+  ...
+# Subtest: wash_iron 10 kg costs 270000
+ok 9 - wash_iron 10 kg costs 270000
+  ---
+  duration_ms: 8.2425
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 296.1689

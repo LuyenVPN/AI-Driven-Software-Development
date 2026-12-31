@@ -1,0 +1,33 @@
+{
+  "customers": [
+    { "id": 1, "name": "Nguyễn Thị Lan", "phone": "0900000101", "member": true },
+    { "id": 2, "name": "Trần Văn Minh", "phone": "0900000102", "member": false },
+    { "id": 3, "name": "Lê Thị Hoa", "phone": "0900000103", "member": true },
+    { "id": 4, "name": "Phạm Văn Đức", "phone": "0900000104", "member": false },
+    { "id": 5, "name": "Võ Thị Mai", "phone": "0900000105", "member": false },
+    { "id": 6, "name": "Đặng Quốc Bảo", "phone": "0900000106", "member": true },
+    { "id": 7, "name": "Bùi Thị Lan Anh", "phone": "0900000107", "member": false },
+    { "id": 8, "name": "Hoàng Văn Tâm", "phone": "0900000108", "member": false }
+  ],
+  "orders": [
+    { "id": 1, "customer_id": 1, "service": "wash_dry", "kg": 4, "item_count": null, "rush": false, "amount": 60000, "status": "returned", "received_at": "2026-12-02 08:30:00", "returned_at": "2026-12-03 10:15:00" },
+    { "id": 2, "customer_id": 2, "service": "wash_iron", "kg": 3.2, "item_count": null, "rush": false, "amount": 88000, "status": "returned", "received_at": "2026-12-04 09:00:00", "returned_at": "2026-12-05 16:40:00" },
+    { "id": 3, "customer_id": 3, "service": "iron", "kg": 2, "item_count": null, "rush": true, "amount": 31000, "status": "returned", "received_at": "2026-12-08 07:45:00", "returned_at": "2026-12-09 09:30:00" },
+    { "id": 4, "customer_id": 4, "service": "dry_clean", "kg": null, "item_count": 2, "rush": false, "amount": 120000, "status": "returned", "received_at": "2026-12-09 10:20:00", "returned_at": "2026-12-11 11:00:00" },
+    { "id": 5, "customer_id": 5, "service": "wash_dry", "kg": 3.5, "item_count": null, "rush": false, "amount": 53000, "status": "washing", "received_at": "2026-12-12 14:10:00", "returned_at": null },
+    { "id": 6, "customer_id": 6, "service": "wash_dry", "kg": 6, "item_count": null, "rush": false, "amount": 81000, "status": "returned", "received_at": "2026-12-13 08:15:00", "returned_at": "2026-12-14 09:05:00" },
+    { "id": 7, "customer_id": 7, "service": "wash_iron", "kg": 2.5, "item_count": null, "rush": false, "amount": 75000, "status": "returned", "received_at": "2026-12-13 17:30:00", "returned_at": "2026-12-14 15:20:00" },
+    { "id": 8, "customer_id": 1, "service": "wash_iron", "kg": 5, "item_count": null, "rush": false, "amount": 125000, "status": "returned", "received_at": "2026-12-14 09:40:00", "returned_at": "2026-12-15 19:10:00" },
+    { "id": 9, "customer_id": 8, "service": "wash_dry", "kg": 4.5, "item_count": null, "rush": true, "amount": 101000, "status": "returned", "received_at": "2026-12-14 16:00:00", "returned_at": "2026-12-15 20:30:00" },
+    { "id": 10, "customer_id": 2, "service": "iron", "kg": 3, "item_count": null, "rush": false, "amount": 36000, "status": "returned", "received_at": "2026-12-16 08:05:00", "returned_at": "2026-12-17 08:00:00" },
+    { "id": 11, "customer_id": 3, "service": "dry_clean", "kg": null, "item_count": 6, "rush": false, "amount": 324000, "status": "returned", "received_at": "2026-12-17 10:00:00", "returned_at": "2026-12-19 18:45:00" },
+    { "id": 12, "customer_id": 4, "service": "wash_dry", "kg": 7, "item_count": null, "rush": false, "amount": 105000, "status": "washing", "received_at": "2026-12-20 09:10:00", "returned_at": null },
+    { "id": 13, "customer_id": 6, "service": "wash_iron", "kg": 4, "item_count": null, "rush": true, "amount": 150000, "status": "washing", "received_at": "2026-12-20 15:30:00", "returned_at": null },
+    { "id": 14, "customer_id": 5, "service": "iron", "kg": 1.5, "item_count": null, "rush": false, "amount": 24000, "status": "washing", "received_at": "2026-12-21 08:20:00", "returned_at": null }
+  ],
+  "settings": {
+    "shop_name": "Tiệm giặt ủi Cô Ba (minh họa)",
+    "opening_hours": "07:00-21:00",
+    "counter_pin_code": "DEMO_0000"
+  }
+}

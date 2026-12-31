@@ -1,0 +1,10 @@
+{
+  "name": "laundry-api",
+  "version": "2.4.0",
+  "private": true,
+  "description": "API của tiệm giặt ủi: nhận đơn, tính tiền, trả đồ, báo cáo doanh thu",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}

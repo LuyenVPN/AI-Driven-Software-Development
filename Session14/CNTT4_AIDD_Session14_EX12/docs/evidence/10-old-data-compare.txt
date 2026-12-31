@@ -1,0 +1,3 @@
+Old rows: 20, rows changed after migration: 0
+Chi Hanh: total=100000, express=0
+Sum of totals: before=2367350, after=2367350

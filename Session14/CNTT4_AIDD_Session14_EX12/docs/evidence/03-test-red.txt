@@ -1,0 +1,119 @@
+
+> test
+> node --test "test/*.test.js"
+
+TAP version 13
+# Subtest: wash 4.9 kg costs 73500
+ok 1 - wash 4.9 kg costs 73500
+  ---
+  duration_ms: 144.7991
+  type: 'test'
+  ...
+# Subtest: wash 5 kg costs 67500
+not ok 2 - wash 5 kg costs 67500
+  ---
+  duration_ms: 23.2501
+  type: 'test'
+  location: 'E:\\ADV-k24\\Ss14\\BTVN\\laundry-shop\\test\\discount.test.js:23:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    75000 !== 67500
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 67500
+  actual: 75000
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/ADV-k24/Ss14/BTVN/laundry-shop/test/discount.test.js:26:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: wash 5.1 kg costs 68850
+ok 3 - wash 5.1 kg costs 68850
+  ---
+  duration_ms: 7.5628
+  type: 'test'
+  ...
+# Subtest: wash_dry 4.9 kg costs 98000
+ok 4 - wash_dry 4.9 kg costs 98000
+  ---
+  duration_ms: 7.4445
+  type: 'test'
+  ...
+# Subtest: wash_dry 5 kg costs 90000
+not ok 5 - wash_dry 5 kg costs 90000
+  ---
+  duration_ms: 6.8921
+  type: 'test'
+  location: 'E:\\ADV-k24\\Ss14\\BTVN\\laundry-shop\\test\\discount.test.js:23:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    100000 !== 90000
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 90000
+  actual: 100000
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/ADV-k24/Ss14/BTVN/laundry-shop/test/discount.test.js:26:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: wash_dry 7 kg costs 126000
+ok 6 - wash_dry 7 kg costs 126000
+  ---
+  duration_ms: 6.9819
+  type: 'test'
+  ...
+# Subtest: wash_iron 4.9 kg costs 147000
+ok 7 - wash_iron 4.9 kg costs 147000
+  ---
+  duration_ms: 8.793
+  type: 'test'
+  ...
+# Subtest: wash_iron 5 kg costs 135000
+not ok 8 - wash_iron 5 kg costs 135000
+  ---
+  duration_ms: 5.9854
+  type: 'test'
+  location: 'E:\\ADV-k24\\Ss14\\BTVN\\laundry-shop\\test\\discount.test.js:23:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    150000 !== 135000
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 135000
+  actual: 150000
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/ADV-k24/Ss14/BTVN/laundry-shop/test/discount.test.js:26:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: wash_iron 10 kg costs 270000
+ok 9 - wash_iron 10 kg costs 270000
+  ---
+  duration_ms: 9.1745
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 6
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 309.1573
